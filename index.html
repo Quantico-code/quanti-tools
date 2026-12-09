@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanti - ten tools that work offline</title>
+<meta name="description" content="Ten small Python tools for writing, subtitles, spreadsheets, audio and code review. No account, no API key. Free for personal use.">
+<meta property="og:title" content="Quanti - ten tools that work offline">
+<meta property="og:description" content="Ten small Python tools for writing, subtitles, spreadsheets, audio and code review. No account, no API key.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --ink: #14161a;
+    --muted: #5a6270;
+    --faint: #8b929e;
+    --line: #e5e7eb;
+    --bg: #ffffff;
+    --soft: #f7f8fa;
+    --accent: #1a56db;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  .hero { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .kicker {
+    margin: 0 0 14px;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(34px, 6vw, 54px);
+    line-height: 1.06;
+    letter-spacing: -.025em;
+    font-weight: 750;
+    max-width: 16ch;
+  }
+  .lede {
+    margin: 0 0 18px;
+    font-size: clamp(17px, 2.2vw, 20px);
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 58ch;
+  }
+  .note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--faint);
+  }
+
+  main { padding: 40px 0 8px; }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .grid li { display: flex; }
+  .card {
+    display: block;
+    flex: 1;
+    padding: 20px 20px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover {
+    border-color: #c9cdd4;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(20, 22, 26, .06);
+  }
+  .card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .go { color: var(--faint); font-size: 15px; }
+  .card:hover .go { color: var(--accent); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .needs {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--faint);
+  }
+
+  .how {
+    margin: 44px 0 0;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--soft);
+  }
+  .how h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 700;
+  }
+  .how ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .how li { margin: 4px 0; }
+
+  footer {
+    margin-top: 56px;
+    padding: 30px 0 60px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  footer p { margin: 0 0 8px; }
+  footer a { color: var(--accent); }
+  .brand { color: var(--ink); font-weight: 650; }
+  .licence { max-width: 62ch; font-size: 13px; color: var(--faint); }
+
+  @media (max-width: 520px) {
+    .hero { padding: 48px 0 32px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Quanti</p>
+    <h1>Ten tools that work offline.</h1>
+    <p class="lede">Small Python programs for writing, subtitles, spreadsheets, audio, code review and more. They run on your own machine.</p>
+    <p class="note">One file each. Python 3.9 or newer. No account and no API key.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul class="grid">
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/askmycsv">
+        <div class="card-head"><h2>askmycsv</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Type a question about a CSV. Get a table back.</p>
+        <span class="needs">Needs a local model, or pass your own SQL.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/local-bridge">
+        <div class="card-head"><h2>local-bridge</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Point Claude Code and other Anthropic clients at a model on your laptop.</p>
+        <span class="needs">Needs Ollama.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/plaincheck">
+        <div class="card-head"><h2>plaincheck</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Find long sentences, passive voice and jargon in your writing.</p>
+        <span class="needs">The rules work alone. A model adds a rewrite.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/subforge">
+        <div class="card-head"><h2>subforge</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Shift, merge, check and translate subtitles. Reads and writes SRT and VTT.</p>
+        <span class="needs">Add whisper.cpp to make subtitles from video.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/cardgen">
+        <div class="card-head"><h2>cardgen</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Turn your notes into Anki flashcards, with no upload.</p>
+        <span class="needs">The rules work alone. A model finds more cards.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/readtome">
+        <div class="card-head"><h2>readtome</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Turn a URL, PDF or EPUB into audio files you can keep.</p>
+        <span class="needs">Uses the voice already on your machine.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/precommit-critic">
+        <div class="card-head"><h2>precommit-critic</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Catch debug prints, secrets and TODOs before you commit.</p>
+        <span class="needs">The rules work alone. A model adds review notes.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/scanfix">
+        <div class="card-head"><h2>scanfix</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Make a folder of scanned PDFs searchable. Stop it and resume later.</p>
+        <span class="needs">Needs ocrmypdf and Tesseract.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/alttext-batch">
+        <div class="card-head"><h2>alttext-batch</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Write alt text and tags for a folder of images.</p>
+        <span class="needs">Needs Ollama and a vision model.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/morning-brief">
+        <div class="card-head"><h2>morning-brief</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Turn your RSS list into a one-page digest each morning.</p>
+        <span class="needs">The fallback summary works without a model.</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="how">
+    <h2>What they have in common</h2>
+    <ul>
+      <li>One Python file. Download it and run it. No install step for the tool itself.</li>
+      <li>No account, no API key, no telemetry. Nothing is uploaded.</li>
+      <li>A local model is optional. If you have <a href="https://ollama.com">Ollama</a>, the tool uses it. If not, it says so and keeps working where it can.</li>
+      <li>Free for people. Commercial use needs a written licence and the credit terms in the licence.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="brand">Quanti</span> &middot; founded by Lucas Owen</p>
+    <p><a href="https://github.com/Quantico-code">All ten repos on GitHub</a></p>
+    <p class="licence">Each tool is under The No-Selling Licence v1.0. Free to use for personal use, study, teaching and research. Commercial use is not allowed without a written licence.</p>
+  </div>
+</footer>
+
+</body>
+</html>
