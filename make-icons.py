@@ -98,12 +98,12 @@ def make_og(path, width=1200, height=630, scale=2):
     name_top = top + grid_h + int(26 * scale)
     draw_tracked(draw, "QUANTI", load_font(int(30 * scale)), WHITE, big_w, name_top, int(11 * scale))
 
-    line = "Ten small tools that work offline."
+    line = "Thirty small tools that work offline."
     font = load_font(int(44 * scale), bold=False)
     w = draw.textlength(line, font=font)
     draw.text(((big_w - w) / 2, int(big_h * 0.55)), line, font=font, fill=GREY)
 
-    sub = "No account. No API key. Free for personal use."
+    sub = "School work, AI agents, Blender. No account, no key."
     font2 = load_font(int(24 * scale), bold=False)
     w2 = draw.textlength(sub, font=font2)
     draw.text(((big_w - w2) / 2, int(big_h * 0.67)), sub, font=font2, fill=FAINT)

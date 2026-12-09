@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quanti - ten tools that work offline</title>
-<meta name="description" content="Ten small Python tools for writing, subtitles, spreadsheets, audio and code review. No account, no API key. Free for personal use.">
-<meta property="og:title" content="Quanti - ten tools that work offline">
-<meta property="og:description" content="Ten small Python tools for writing, subtitles, spreadsheets, audio and code review. No account, no API key.">
+<title>Quanti - thirty tools that work offline</title>
+<meta name="description" content="Thirty small Python tools for school work, AI agents, Blender and writing. Each one builds a Mac app. No account, no API key. Free for personal use.">
+<meta property="og:title" content="Quanti - thirty tools that work offline">
+<meta property="og:description" content="Thirty small tools for school work, AI agents, Blender and writing. Each one builds a Mac app. No account, no key.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quantico-code.github.io/quanti-tools/">
 <meta property="og:image" content="https://quantico-code.github.io/quanti-tools/assets/og.png">
@@ -53,14 +53,14 @@
     line-height: 1.06;
     letter-spacing: -.025em;
     font-weight: 750;
-    max-width: 16ch;
+    max-width: 18ch;
   }
   .lede {
     margin: 0 0 18px;
     font-size: clamp(17px, 2.2vw, 20px);
     line-height: 1.5;
     color: var(--muted);
-    max-width: 58ch;
+    max-width: 60ch;
   }
   .note {
     margin: 0;
@@ -68,7 +68,19 @@
     color: var(--faint);
   }
 
-  main { padding: 40px 0 8px; }
+  main { padding: 36px 0 8px; }
+  .group { margin: 34px 0 14px; }
+  .group:first-child { margin-top: 0; }
+  .group h2 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 700;
+  }
+  .group p { margin: 0; color: var(--muted); font-size: 14px; }
+
   .grid {
     list-style: none;
     margin: 0;
@@ -105,7 +117,7 @@
     gap: 10px;
     margin-bottom: 8px;
   }
-  .card h2 {
+  .card h3 {
     margin: 0;
     font-size: 17px;
     font-weight: 650;
@@ -163,80 +175,246 @@
 <header class="hero">
   <div class="wrap">
     <p class="kicker">Quanti</p>
-    <h1>Ten tools that work offline.</h1>
-    <p class="lede">Small Python programs for writing, subtitles, spreadsheets, audio, code review and more. They run on your own machine.</p>
+    <h1>Thirty tools that work offline.</h1>
+    <p class="lede">Small Python programs for school work, AI agents, Blender and writing. Each repo builds a Mac app with one command. They run on your own machine.</p>
     <p class="note">One file each. Python 3.9 or newer. No account and no API key.</p>
   </div>
 </header>
 
 <main class="wrap">
+
+  <section class="group">
+    <h2>School and work</h2>
+    <p>Classes, deadlines, marks, mail and references. No login to Outlook or Teams.</p>
+  </section>
+  <ul class="grid">
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/classboard">
+        <div class="card-head"><h3>classboard</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Turn an Outlook or Teams calendar into a weekly study plan.</p>
+        <span class="needs">Reads .ics exports and a task CSV.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/focusdesk">
+        <div class="card-head"><h3>focusdesk</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>A focus timer and task list that stays on your Mac.</p>
+        <span class="needs">A small window. No account.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/handin">
+        <div class="card-head"><h3>handin</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Check and pack coursework before you submit it.</p>
+        <span class="needs">One JSON config. Writes the zip and its hash.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/markmath">
+        <div class="card-head"><h3>markmath</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Your course mark, and the mark you need next.</p>
+        <span class="needs">A CSV of marks. Weights and what-if.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/maildigest">
+        <div class="card-head"><h3>maildigest</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Turn exported Outlook mail into a digest and action list.</p>
+        <span class="needs">Reads .mbox and .eml files.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/bibcheck">
+        <div class="card-head"><h3>bibcheck</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Find missing fields and duplicate keys in BibTeX.</p>
+        <span class="needs">Rules only. No model.</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="group">
+    <h2>AI agents and servers</h2>
+    <p>Let Claude Code, Freebuff CLI and your own scripts work together, and check the APIs they use.</p>
+  </section>
+  <ul class="grid">
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/agentbus">
+        <div class="card-head"><h3>agentbus</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>A local message bus so your agents can talk to each other.</p>
+        <span class="needs">SQLite. Works with Claude Code and Freebuff CLI.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/mcpcheck">
+        <div class="card-head"><h3>mcpcheck</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Test an MCP server and list its tools, with no client.</p>
+        <span class="needs">Speaks MCP over stdio.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/sessioncost">
+        <div class="card-head"><h3>sessioncost</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Add up tokens and cost from Claude Code logs.</p>
+        <span class="needs">Reads local JSONL. Prices are editable.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/apiping">
+        <div class="card-head"><h3>apiping</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Check your APIs and keys in parallel.</p>
+        <span class="needs">One JSON config. Keys stay in your environment.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/sshfleet">
+        <div class="card-head"><h3>sshfleet</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Run one command on many servers.</p>
+        <span class="needs">Uses your ssh and ~/.ssh/config.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/promptvault">
+        <div class="card-head"><h3>promptvault</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Keep your prompts in one place, and copy them fast.</p>
+        <span class="needs">One JSON file. pbcopy optional.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/briefpack">
+        <div class="card-head"><h3>briefpack</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Pack a repo into one prompt file that fits a budget.</p>
+        <span class="needs">Honours .gitignore. Estimates tokens.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/hookcatch">
+        <div class="card-head"><h3>hookcatch</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Catch webhooks on your Mac and save every payload.</p>
+        <span class="needs">Local HTTP server. HMAC check.</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="group">
+    <h2>Blender and local models</h2>
+    <p>Batch renders, 3D queues, image models and the files behind them.</p>
+  </section>
+  <ul class="grid">
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/blenderfarm">
+        <div class="card-head"><h3>blenderfarm</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Render many Blender files, and resume where you stopped.</p>
+        <span class="needs">Finds Blender.app. Runs in the background.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/trellisqueue">
+        <div class="card-head"><h3>trellisqueue</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Queue images for a local Trellis 3D run.</p>
+        <span class="needs">Your command, or a local HTTP endpoint.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/comfybatch">
+        <div class="card-head"><h3>comfybatch</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Batch image generation through a local ComfyUI.</p>
+        <span class="needs">Needs ComfyUI and an API workflow.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/lorashelf">
+        <div class="card-head"><h3>lorashelf</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Index your LoRA files and read their metadata.</p>
+        <span class="needs">Reads safetensors headers. No model load.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/modelbench">
+        <div class="card-head"><h3>modelbench</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Measure tokens per second of your local models.</p>
+        <span class="needs">Needs Ollama.</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://github.com/Quantico-code/glbcheck">
+        <div class="card-head"><h3>glbcheck</h3><span class="go" aria-hidden="true">&rarr;</span></div>
+        <p>Check a GLB before Blender opens it.</p>
+        <span class="needs">Reads the file. No Blender needed.</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="group">
+    <h2>Writing and media</h2>
+    <p>The first ten: plain English, subtitles, cards, audio, OCR and code review.</p>
+  </section>
   <ul class="grid">
     <li>
       <a class="card" href="https://github.com/Quantico-code/askmycsv">
-        <div class="card-head"><h2>askmycsv</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>askmycsv</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Type a question about a CSV. Get a table back.</p>
         <span class="needs">Needs a local model, or pass your own SQL.</span>
       </a>
     </li>
     <li>
       <a class="card" href="https://github.com/Quantico-code/local-bridge">
-        <div class="card-head"><h2>local-bridge</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>local-bridge</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Point Claude Code and other Anthropic clients at a model on your laptop.</p>
         <span class="needs">Needs Ollama.</span>
       </a>
     </li>
     <li>
       <a class="card" href="https://github.com/Quantico-code/plaincheck">
-        <div class="card-head"><h2>plaincheck</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>plaincheck</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Find long sentences, passive voice and jargon in your writing.</p>
         <span class="needs">The rules work alone. A model adds a rewrite.</span>
       </a>
     </li>
     <li>
       <a class="card" href="https://github.com/Quantico-code/subforge">
-        <div class="card-head"><h2>subforge</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>subforge</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Shift, merge, check and translate subtitles. Reads and writes SRT and VTT.</p>
         <span class="needs">Add whisper.cpp to make subtitles from video.</span>
       </a>
     </li>
     <li>
       <a class="card" href="https://github.com/Quantico-code/cardgen">
-        <div class="card-head"><h2>cardgen</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>cardgen</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Turn your notes into Anki flashcards, with no upload.</p>
         <span class="needs">The rules work alone. A model finds more cards.</span>
       </a>
     </li>
     <li>
       <a class="card" href="https://github.com/Quantico-code/readtome">
-        <div class="card-head"><h2>readtome</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>readtome</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Turn a URL, PDF or EPUB into audio files you can keep.</p>
         <span class="needs">Uses the voice already on your machine.</span>
       </a>
     </li>
     <li>
       <a class="card" href="https://github.com/Quantico-code/precommit-critic">
-        <div class="card-head"><h2>precommit-critic</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>precommit-critic</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Catch debug prints, secrets and TODOs before you commit.</p>
         <span class="needs">The rules work alone. A model adds review notes.</span>
       </a>
     </li>
     <li>
       <a class="card" href="https://github.com/Quantico-code/scanfix">
-        <div class="card-head"><h2>scanfix</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>scanfix</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Make a folder of scanned PDFs searchable. Stop it and resume later.</p>
         <span class="needs">Needs ocrmypdf and Tesseract.</span>
       </a>
     </li>
     <li>
       <a class="card" href="https://github.com/Quantico-code/alttext-batch">
-        <div class="card-head"><h2>alttext-batch</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>alttext-batch</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Write alt text and tags for a folder of images.</p>
         <span class="needs">Needs Ollama and a vision model.</span>
       </a>
     </li>
     <li>
       <a class="card" href="https://github.com/Quantico-code/morning-brief">
-        <div class="card-head"><h2>morning-brief</h2><span class="go" aria-hidden="true">&rarr;</span></div>
+        <div class="card-head"><h3>morning-brief</h3><span class="go" aria-hidden="true">&rarr;</span></div>
         <p>Turn your RSS list into a one-page digest each morning.</p>
         <span class="needs">The fallback summary works without a model.</span>
       </a>
@@ -247,6 +425,7 @@
     <h2>What they have in common</h2>
     <ul>
       <li>One Python file. Download it and run it. No install step for the tool itself.</li>
+      <li>Each repo has <code>make-app.sh</code>. Run it, then drag the app to <code>/Applications</code>.</li>
       <li>No account, no API key, no telemetry. Nothing is uploaded.</li>
       <li>A local model is optional. If you have <a href="https://ollama.com">Ollama</a>, the tool uses it. If not, it says so and keeps working where it can.</li>
       <li>Free for people. Commercial use needs a written licence and the credit terms in the licence.</li>
@@ -257,7 +436,7 @@
 <footer>
   <div class="wrap">
     <p><span class="brand">Quanti</span> &middot; founded by Lucas Owen</p>
-    <p><a href="https://github.com/Quantico-code">All ten repos on GitHub</a></p>
+    <p><a href="https://github.com/Quantico-code">All thirty repos on GitHub</a></p>
     <p class="licence">Each tool is under The No-Selling Licence v1.0. Free to use for personal use, study, teaching and research. Commercial use is not allowed without a written licence.</p>
   </div>
 </footer>
