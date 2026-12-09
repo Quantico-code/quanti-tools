@@ -55,6 +55,57 @@ def wrap(draw, text, fnt, width):
     return lines
 
 
+def hero():
+    """The first gallery image: the page title and six of the thirty tools."""
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    bold = font(SANS_BOLD, 52)
+    body = font(SANS, 23)
+    small = font(SANS, 17)
+    label = font(SANS_BOLD, 17)
+    card_name = font(MONO, 21)
+    card_body = font(SANS, 16)
+
+    x = 80
+    d.text((x, 62), "QUANTI", font=label, fill=ACCENT)
+    d.text((x, 96), "Thirty tools that work offline.", font=bold, fill=INK)
+    d.text((x, 168), "School work, AI agents, Blender and writing. One file each.",
+           font=body, fill=GREY)
+    d.text((x, 200), "No account. No key. Each repo builds a Mac app.",
+           font=body, fill=GREY)
+
+    cards = [
+        ("classboard", "Outlook and Teams calendar\ninto a weekly study plan."),
+        ("agentbus", "A local message bus so\nyour agents can talk."),
+        ("blenderfarm", "Render many .blend files,\nand resume where you stopped."),
+        ("focusdesk", "A focus timer and task list\nthat stays on your Mac."),
+        ("mcpcheck", "Test an MCP server and list\nits tools, with no client."),
+        ("comfybatch", "Batch image generation\nthrough a local ComfyUI."),
+    ]
+    cw, ch, gap = 350, 176, 20
+    top = 262
+    for i, (name, pitch) in enumerate(cards):
+        col, row = i % 3, i // 3
+        cx = x + col * (cw + gap)
+        cy = top + row * (ch + gap)
+        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=14,
+                            fill=(255, 255, 255), outline=LINE, width=2)
+        d.text((cx + 22, cy + 22), name, font=card_name, fill=INK)
+        yy = cy + 62
+        for line in pitch.split("\n"):
+            d.text((cx + 22, yy), line, font=card_body, fill=GREY)
+            yy += 24
+        d.text((cx + 22, cy + ch - 34), "macOS app", font=small, fill=ACCENT)
+
+    d.line([x, H - 74, W - x, H - 74], fill=LINE, width=2)
+    d.text((x, H - 54), "quantico-code.github.io/quanti-tools", font=small, fill=INK)
+    right = "30 repos  ·  free for personal use"
+    d.text((W - x - d.textlength(right, font=small), H - 54), right,
+           font=small, fill=GREY)
+
+    im.save(os.path.join(OUT, "gallery-1.png"), optimize=True)
+
+
 def rules_card():
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
@@ -153,8 +204,9 @@ def terminal():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    hero()
     rules_card()
     terminal()
-    for name in ("gallery-2.png", "gallery-3.png"):
+    for name in ("gallery-1.png", "gallery-2.png", "gallery-3.png"):
         path = os.path.join(OUT, name)
         print(name, Image.open(path).size, os.path.getsize(path) // 1024, "KB")
