@@ -120,7 +120,7 @@ def rules_card():
 
     bullets = [
         "One Python file. Download it and run it. No install step for the tool itself.",
-        "No account, no API key, no telemetry. The two tools that use the network say so.",
+        "No account, no API key, no telemetry. Nothing is sent to us.",
         "A local model is optional. If you have Ollama, the tool uses it. "
         "If not, it says so and keeps working where it can.",
         "Free for people. Commercial use needs a written licence and the credit terms.",
