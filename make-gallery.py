@@ -59,7 +59,7 @@ def hero():
     """The first gallery image: the page title and six of the thirty tools."""
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    bold = font(SANS_BOLD, 52)
+    bold = font(SANS_BOLD, 44)
     body = font(SANS, 23)
     small = font(SANS, 17)
     label = font(SANS_BOLD, 17)
@@ -68,7 +68,7 @@ def hero():
 
     x = 80
     d.text((x, 62), "QUANTI", font=label, fill=ACCENT)
-    d.text((x, 96), "Thirty tools that work offline.", font=bold, fill=INK)
+    d.text((x, 96), "Thirty small tools that run on your Mac.", font=bold, fill=INK)
     d.text((x, 168), "School work, AI agents, Blender and writing. One file each.",
            font=body, fill=GREY)
     d.text((x, 200), "No account. No key. Each repo builds a Mac app.",
@@ -120,7 +120,7 @@ def rules_card():
 
     bullets = [
         "One Python file. Download it and run it. No install step for the tool itself.",
-        "No account, no API key, no telemetry. Nothing is uploaded.",
+        "No account, no API key, no telemetry. The two tools that use the network say so.",
         "A local model is optional. If you have Ollama, the tool uses it. "
         "If not, it says so and keeps working where it can.",
         "Free for people. Commercial use needs a written licence and the credit terms.",

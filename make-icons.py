@@ -98,7 +98,7 @@ def make_og(path, width=1200, height=630, scale=2):
     name_top = top + grid_h + int(26 * scale)
     draw_tracked(draw, "QUANTI", load_font(int(30 * scale)), WHITE, big_w, name_top, int(11 * scale))
 
-    line = "Thirty small tools that work offline."
+    line = "Thirty small tools that run on your Mac."
     font = load_font(int(44 * scale), bold=False)
     w = draw.textlength(line, font=font)
     draw.text(((big_w - w) / 2, int(big_h * 0.55)), line, font=font, fill=GREY)
